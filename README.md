@@ -9,7 +9,7 @@ A Reverse Polish Notation (RPN) calculator with scalar, matrix, scientific, comp
 | Where | What |
 |-------|------|
 | **[jwkunz.github.io/Post-Fix-Pro](https://jwkunz.github.io/Post-Fix-Pro/)** | The web app, always the latest `master` (deployed by GitHub Pages) |
-| **[Releases](https://github.com/jwkunz/Post-Fix-Pro/releases)** | `post-fix-pro-vX.Y.Z.html`, a single self-contained file you can save and open locally, and `post-fix-pro-vX.Y.Z-debug.apk`, the Android app |
+| **[Releases](https://github.com/jwkunz/Post-Fix-Pro/releases)** | `post-fix-pro-vX.Y.Z.html`, a single self-contained file you can save and open locally, and `post-fix-pro-vX.Y.Z.apk`, the Android app |
 
 ## Calculator features
 
@@ -77,11 +77,11 @@ cd Android
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Pass `-PskipWebBuild` to reuse an existing `web/post_fix_pro_v*.html`. The APK is a debug build; a Play Store upload needs a signed release build, which is not set up here.
+Pass `-PskipWebBuild` to reuse an existing `web/post_fix_pro_v*.html`. CI signs the release APK with the key in the repository's `RELEASE_*` secrets. A local `assembleRelease` without them produces an unsigned APK.
 
 ## Continuous integration
 
-- **`ci.yml`** runs on pushes to `master`, tags and pull requests: checks the version files agree, runs `cargo test`, builds the single HTML file (and verifies it has no external references), and builds the debug APK.
+- **`ci.yml`** runs on pushes to `master`, tags and pull requests: checks the version files agree, runs `cargo test`, builds the single HTML file (and verifies it has no external references), and builds the release APK.
 - **On a `v*` tag** it also publishes a GitHub release containing the HTML file and the APK.
 - **`pages.yml`** builds the single HTML file and deploys it to GitHub Pages on every push to `master`.
 
